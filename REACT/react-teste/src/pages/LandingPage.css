@@ -1,0 +1,5 @@
+/* Área em branco abaixo do topo, mantida para o conteúdo que ainda será definido.
+   A altura garante que a página role e o parallax do topo continue funcionando. */
+.landing-page__reserved {
+  min-height: 60svh;
+}

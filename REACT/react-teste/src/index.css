@@ -69,6 +69,17 @@
   }
 }
 
+/* Âncoras param abaixo da header presa no topo (no celular ela tem duas linhas) */
+html {
+  scroll-padding-top: 56px;
+}
+
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 96px;
+  }
+}
+
 body {
   margin: 0;
 }

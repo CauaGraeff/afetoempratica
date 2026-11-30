@@ -1,9 +1,21 @@
 import SiteHeader from './components/SiteHeader/SiteHeader'
 import LandingPage from './pages/LandingPage'
 import AllyGuidePage from './pages/AllyGuidePage/AllyGuidePage'
+import MuralPage from './pages/MuralPage'
 import useHashRoute from './hooks/useHashRoute'
 import { SITE_NAME, navigationItems } from './data/siteContent'
-import { ALLY_GUIDE_PATH, HOME_PATH, buildPageHref } from './data/routes'
+import { ALLY_GUIDE_PATH, HOME_PATH, MURAL_PATH, buildPageHref } from './data/routes'
+
+// Escolhe a página pelo caminho do hash; qualquer caminho desconhecido mostra a landing page
+function renderPage(path) {
+  if (path === ALLY_GUIDE_PATH) {
+    return <AllyGuidePage />
+  }
+  if (path === MURAL_PATH) {
+    return <MuralPage />
+  }
+  return <LandingPage />
+}
 
 function App() {
   const currentPath = useHashRoute()
@@ -15,7 +27,7 @@ function App() {
         homeHref={buildPageHref(HOME_PATH)}
         navigationItems={navigationItems}
       />
-      {currentPath === ALLY_GUIDE_PATH ? <AllyGuidePage /> : <LandingPage />}
+      {renderPage(currentPath)}
     </>
   )
 }

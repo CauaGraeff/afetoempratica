@@ -6,7 +6,7 @@
   justify-content: center;
   gap: 20px;
   min-height: min(60svh, 950px);
-  padding: 96px 16px 40px;
+  padding: 40px 16px;
   box-sizing: border-box;
   overflow: hidden;
   isolation: isolate;
@@ -40,14 +40,28 @@
   background: rgba(0, 0, 0, 0.25);
 }
 
-/* Degradê no fim do hero, fundindo a imagem com o fundo da página em vez de um corte seco */
+/* Degradê no fim do hero, fundindo a imagem com o fundo da página em vez de um corte seco.
+   As paradas seguem uma curva suave (começa e termina devagar), o que evita a "faixa" visível de um degradê linear. */
 .hero-section::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
   z-index: -1;
-  height: 45%;
-  background: linear-gradient(to bottom, transparent, var(--bg));
+  height: 70%;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 0%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 3%, transparent) 10%,
+    color-mix(in srgb, var(--bg) 10%, transparent) 20%,
+    color-mix(in srgb, var(--bg) 22%, transparent) 30%,
+    color-mix(in srgb, var(--bg) 35%, transparent) 40%,
+    color-mix(in srgb, var(--bg) 50%, transparent) 50%,
+    color-mix(in srgb, var(--bg) 65%, transparent) 60%,
+    color-mix(in srgb, var(--bg) 78%, transparent) 70%,
+    color-mix(in srgb, var(--bg) 90%, transparent) 80%,
+    color-mix(in srgb, var(--bg) 97%, transparent) 90%,
+    color-mix(in srgb, var(--bg) 100%, transparent) 100%
+  );
 }
 
 .hero-section__title,
@@ -71,7 +85,8 @@
   display: inline-flex;
   align-items: center;
   padding: 12px 28px;
-  border: 1px solid var(--glass-border);
+  /* Borda preta grossa e sombra chapada, no mesmo estilo do balão de fala do aviso */
+  border: 4px solid #000;
   border-radius: 999px;
   background:
     linear-gradient(
@@ -91,8 +106,7 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   text-decoration: none;
-  text-shadow: var(--glass-text-shadow);
-  box-shadow: var(--button-shadow);
+  box-shadow: 6px 6px 0 #000;
   transition:
     background 0.15s ease,
     transform 0.15s ease;
@@ -109,7 +123,6 @@
 .hero-section__action-icon {
   width: 22px;
   height: 22px;
-  border-radius: 5px;
   max-width: 0;
   margin-right: 0;
   opacity: 0;
