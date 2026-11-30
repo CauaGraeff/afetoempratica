@@ -46,6 +46,10 @@
   flex-direction: column;
 }
 
+.ally-guide__source-description {
+  font-family: var(--body);
+}
+
 .ally-guide__source-link {
   width: fit-content;
   background: var(--accent-gradient);

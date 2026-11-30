@@ -8,6 +8,8 @@
   --accent-gradient: linear-gradient(90deg, #c40000, #d65f00, #b38f00, #0a7a2f, #0047d6, #7a0a8c);
   --focus-ring: var(--text-h);
   --on-image: #fff;
+  /* Azul de destaque do botão do projeto, combinando com o logo da Residência Fullstack */
+  --project-blue: #0094d6;
 
   /* Cores da bandeira LGBTQIA+ (arco-íris de 6 faixas), em RGB para aplicar transparência */
   --pride-red: 228, 3, 3;
@@ -31,10 +33,11 @@
   --card-shadow: 4px 4px 0 rgba(0, 0, 0, 0.08), 6px 8px 18px rgba(0, 0, 0, 0.1);
   --card-shadow-hover: 6px 6px 0 rgba(0, 0, 0, 0.1), 10px 12px 24px rgba(0, 0, 0, 0.14);
 
-  /* Shrikhand no logo, Fraunces nos títulos e Nunito no restante do texto */
-  --logo: 'Shrikhand', 'Fraunces', system-ui, sans-serif;
-  --heading: 'Fraunces', Georgia, serif;
-  --sans: 'Nunito', system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* Shrikhand no logo, Outfit nos títulos, DM Sans na interface e Source Sans 3 nos textos corridos */
+  --logo: 'Shrikhand', 'Outfit', system-ui, sans-serif;
+  --heading: 'Outfit', system-ui, sans-serif;
+  --sans: 'DM Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --body: 'Source Sans 3', system-ui, 'Segoe UI', Roboto, sans-serif;
 
   font: 18px/1.5 var(--sans);
   color-scheme: light dark;
@@ -78,4 +81,9 @@ body {
 h1,
 h2 {
   font-family: var(--heading);
+}
+
+/* Textos corridos (parágrafos e descrições) usam a fonte de leitura */
+p {
+  font-family: var(--body);
 }

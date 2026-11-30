@@ -7,6 +7,7 @@ import {
   allyPromptOptions,
 } from '../data/allyPromptContent'
 import { ALLY_GUIDE_PATH, buildPageHref } from '../data/routes'
+import fullstackResidencyLogo from '../assets/fullstack-residency-logo.png'
 
 // Quem responde "Não" ou "Não sei" é levade para a página explicativa
 function handleAllyAnswer(option) {
@@ -21,8 +22,9 @@ function LandingPage() {
       <main>
         <HeroSection
           title={SITE_NAME}
-          actionLabel="Saiba mais"
+          actionLabel="Saiba mais sobre o projeto"
           actionHref="#temas"
+          actionIcon={fullstackResidencyLogo}
         />
         <div id="temas">
           <TopicCardGrid cards={topicCards} />

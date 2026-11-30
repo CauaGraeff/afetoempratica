@@ -68,6 +68,8 @@
 }
 
 .hero-section__action {
+  display: inline-flex;
+  align-items: center;
   padding: 12px 28px;
   border: 1px solid var(--glass-border);
   border-radius: 999px;
@@ -85,18 +87,50 @@
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   color: var(--on-image);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   text-decoration: none;
   text-shadow: var(--glass-text-shadow);
   box-shadow: var(--button-shadow);
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
 }
 
 .hero-section__action:hover,
 .hero-section__action:focus-visible {
-  --glass-alpha: 0.7;
+  transform: translateY(-2px);
+  /* Ao destacar, o botão fica azul, a cor da Residência Fullstack */
+  background: var(--project-blue);
+}
+
+/* Logo escondido que se abre ao lado do texto quando o botão é destacado */
+.hero-section__action-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  max-width: 0;
+  margin-right: 0;
+  opacity: 0;
+  transition:
+    max-width 0.15s ease,
+    margin-right 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.hero-section__action:hover .hero-section__action-icon,
+.hero-section__action:focus-visible .hero-section__action-icon {
+  max-width: 22px;
+  margin-right: 8px;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section__action,
+  .hero-section__action-icon {
+    transition: none;
+  }
 }
 
 .hero-section__action:focus-visible {
