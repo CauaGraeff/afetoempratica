@@ -11,34 +11,57 @@
 }
 
 .site-header__brand {
+  font-family: var(--logo);
   color: var(--on-image);
-  font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 400;
+  font-size: 1.4rem;
   text-decoration: none;
+  text-shadow: var(--glass-text-shadow);
 }
 
 .site-header__menu {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 8px 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .site-header__link {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background:
+    linear-gradient(rgba(var(--item-color), var(--glass-alpha)) 0 0),
+    var(--glass-scrim);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   color: var(--on-image);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
+  text-shadow: var(--glass-text-shadow);
+  box-shadow: var(--button-shadow);
 }
 
 .site-header__link:hover,
 .site-header__link:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 6px;
+  --glass-alpha: 0.7;
 }
+
+.site-header__link:focus-visible {
+  outline: 2px solid var(--on-image);
+  outline-offset: 3px;
+}
+
+/* Cada item do menu recebe uma cor da bandeira, repetindo a sequência se houver mais de 6 */
+.site-header__menu li:nth-child(6n + 1) { --item-color: var(--pride-red); }
+.site-header__menu li:nth-child(6n + 2) { --item-color: var(--pride-orange); }
+.site-header__menu li:nth-child(6n + 3) { --item-color: var(--pride-yellow); }
+.site-header__menu li:nth-child(6n + 4) { --item-color: var(--pride-green); }
+.site-header__menu li:nth-child(6n + 5) { --item-color: var(--pride-blue); }
+.site-header__menu li:nth-child(6n + 6) { --item-color: var(--pride-purple); }

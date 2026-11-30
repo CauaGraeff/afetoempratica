@@ -1,9 +1,9 @@
 import './SiteHeader.css'
 
-function SiteHeader({ siteName, navigationItems }) {
+function SiteHeader({ siteName, homeHref, navigationItems }) {
   return (
     <header className="site-header">
-      <a className="site-header__brand" href="#">
+      <a className="site-header__brand" href={homeHref}>
         {siteName}
       </a>
       <nav aria-label="Menu principal">
