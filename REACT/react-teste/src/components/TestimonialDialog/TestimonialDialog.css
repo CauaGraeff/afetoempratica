@@ -1,0 +1,65 @@
+/* A janela é só um contêiner transparente: o visual de quadrinho vem do próprio formulário */
+.testimonial-dialog {
+  box-sizing: border-box;
+  width: min(560px, calc(100% - 32px));
+  max-width: none;
+  padding: 0 6px 6px 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+
+.testimonial-dialog[open] {
+  animation: testimonial-dialog-enter 0.2s ease-out;
+}
+
+.testimonial-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.testimonial-dialog__content {
+  position: relative;
+}
+
+.testimonial-dialog__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 3px solid #000;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-h);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.testimonial-dialog__close:hover {
+  background: #d62828;
+  color: #fff;
+}
+
+.testimonial-dialog__close:focus-visible {
+  outline: 3px solid var(--project-blue);
+  outline-offset: 2px;
+}
+
+@keyframes testimonial-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-dialog[open] {
+    animation: none;
+  }
+}

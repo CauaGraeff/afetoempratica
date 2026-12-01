@@ -1,0 +1,160 @@
+/* Post-it: papel colorido com inclinação e deslocamento próprios, para o mural não parecer uma grade certinha.
+   A sombra usa drop-shadow (e não box-shadow) para acompanhar o recorte da ponta dobrada. */
+.sticky-note {
+  --note-color: #fff27a;
+  --note-tilt: 0deg;
+  --note-offset-x: 0px;
+  --note-offset-y: 0px;
+  --note-transform: translate(var(--note-offset-x), var(--note-offset-y)) rotate(var(--note-tilt));
+  --fold-size: 30px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 190px;
+  padding: 30px 18px 14px;
+  box-sizing: border-box;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.06), transparent 18%),
+    var(--note-color);
+  color: #2b2621;
+  filter:
+    drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.18))
+    drop-shadow(3px 8px 6px rgba(0, 0, 0, 0.3));
+  transform: var(--note-transform);
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* Ao passar o mouse o post-it "se endireita" e chega um pouco para frente, facilitando a leitura */
+.sticky-note:hover {
+  z-index: 1;
+  transform: rotate(0deg) scale(1.04);
+  filter:
+    drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.18))
+    drop-shadow(6px 14px 10px rgba(0, 0, 0, 0.35));
+}
+
+/* Post-it grande, para depoimentos longos: ocupa duas colunas do mural */
+.sticky-note--large {
+  min-height: 230px;
+  padding: 34px 24px 16px;
+}
+
+/* Ponta dobrada: o canto de baixo é recortado e um triângulo mais escuro faz a "aba" virada */
+.sticky-note--folded {
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.06), transparent 18%),
+    linear-gradient(-45deg, transparent calc(var(--fold-size) * 0.7071), var(--note-color) 0);
+}
+
+/* Afasta a data do canto dobrado para ela não ficar coberta pela aba */
+.sticky-note--folded .sticky-note__footer {
+  padding-right: calc(var(--fold-size) - 6px);
+}
+
+.sticky-note--folded::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--fold-size);
+  height: var(--fold-size);
+  background: linear-gradient(
+    to bottom right,
+    color-mix(in srgb, var(--note-color) 72%, #000) 0,
+    color-mix(in srgb, var(--note-color) 88%, #000) 50%,
+    transparent 50%
+  );
+}
+
+.sticky-note--yellow { --note-color: #fff27a; }
+.sticky-note--pink { --note-color: #ffbfd8; }
+.sticky-note--blue { --note-color: #b3e5ff; }
+.sticky-note--green { --note-color: #c4f2a9; }
+.sticky-note--orange { --note-color: #ffd29a; }
+.sticky-note--lilac { --note-color: #dcc9ff; }
+
+/* Tachinha: cabeça redonda com brilho e uma sombra curta sobre o papel */
+.sticky-note__pin {
+  --pin-color: #d62828;
+
+  position: absolute;
+  top: 8px;
+  left: calc(50% + var(--pin-shift, 0%));
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85) 0 15%, transparent 35%),
+    var(--pin-color);
+  box-shadow:
+    inset -2px -3px 3px rgba(0, 0, 0, 0.35),
+    2px 3px 3px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
+}
+
+.sticky-note__pin--red { --pin-color: #d62828; }
+.sticky-note__pin--blue { --pin-color: #1f6fd6; }
+.sticky-note__pin--green { --pin-color: #1f9d55; }
+.sticky-note__pin--yellow { --pin-color: #f2b705; }
+.sticky-note__pin--purple { --pin-color: #8e3bbf; }
+
+.sticky-note__message {
+  flex: 1;
+  margin: 0;
+}
+
+.sticky-note__message p {
+  margin: 0;
+  font-family: var(--handwriting);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.sticky-note__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-size: 0.8rem;
+  color: rgba(43, 38, 33, 0.75);
+}
+
+.sticky-note__author {
+  font-weight: 700;
+  color: #2b2621;
+}
+
+/* Post-it recém-enviado: cai no mural e balança até parar na inclinação dele */
+.sticky-note--new {
+  animation: sticky-note-pin 0.6s ease-out;
+}
+
+@keyframes sticky-note-pin {
+  0% {
+    opacity: 0;
+    transform: translate(var(--note-offset-x), -40px) rotate(calc(var(--note-tilt) - 12deg)) scale(1.1);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(var(--note-offset-x), 4px) rotate(calc(var(--note-tilt) + 4deg));
+  }
+  100% {
+    transform: var(--note-transform);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-note {
+    transition: none;
+  }
+
+  .sticky-note--new {
+    animation: none;
+  }
+}

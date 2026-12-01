@@ -33,11 +33,13 @@
   --card-shadow: 4px 4px 0 rgba(0, 0, 0, 0.08), 6px 8px 18px rgba(0, 0, 0, 0.1);
   --card-shadow-hover: 6px 6px 0 rgba(0, 0, 0, 0.1), 10px 12px 24px rgba(0, 0, 0, 0.14);
 
-  /* Shrikhand no logo, Outfit nos títulos, DM Sans na interface e Source Sans 3 nos textos corridos */
+  /* Shrikhand no logo, Outfit nos títulos, DM Sans na interface, Source Sans 3 nos textos corridos e Caveat nos post-its */
   --logo: 'Shrikhand', 'Outfit', system-ui, sans-serif;
   --heading: 'Outfit', system-ui, sans-serif;
   --sans: 'DM Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
   --body: 'Source Sans 3', system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* Letra de mão nos post-its do Mural */
+  --handwriting: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
 
   font: 18px/1.5 var(--sans);
   color-scheme: light dark;
