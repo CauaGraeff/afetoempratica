@@ -70,12 +70,15 @@
   );
 }
 
-.sticky-note--yellow { --note-color: #fff27a; }
-.sticky-note--pink { --note-color: #ffbfd8; }
-.sticky-note--blue { --note-color: #b3e5ff; }
-.sticky-note--green { --note-color: #c4f2a9; }
+/* Arco-íris em tons pastel, mais o rosa clássico de post-it */
+.sticky-note--red { --note-color: #ffb8b0; }
 .sticky-note--orange { --note-color: #ffd29a; }
-.sticky-note--lilac { --note-color: #dcc9ff; }
+.sticky-note--yellow { --note-color: #fff27a; }
+.sticky-note--green { --note-color: #c4f2a9; }
+.sticky-note--blue { --note-color: #b3e5ff; }
+.sticky-note--indigo { --note-color: #c3cbff; }
+.sticky-note--lilac { --note-color: #e2c6ff; }
+.sticky-note--pink { --note-color: #ffbfd8; }
 
 /* Tachinha: cabeça redonda com brilho e uma sombra curta sobre o papel */
 .sticky-note__pin {

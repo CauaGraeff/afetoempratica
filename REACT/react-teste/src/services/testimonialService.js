@@ -9,6 +9,7 @@ import {
   normalizeTestimonialDraft,
   validateTestimonial,
 } from '../utils/testimonialValidation'
+import { createRandomAppearance, isValidAppearance } from '../utils/stickyNoteAppearance'
 
 const TESTIMONIALS_STORAGE_KEY = 'afeto-em-pratica:testimonials'
 
@@ -21,6 +22,34 @@ function readStoredTestimonials() {
     // Armazenamento bloqueado ou conteúdo corrompido: o mural mostra só os exemplos
     return []
   }
+}
+
+/**
+ * Sorteia e salva uma aparência para depoimentos guardados antes de a aparência ser salva junto.
+ * Vai do mais antigo para o mais novo, para cada um inclinar para o lado oposto ao anterior.
+ */
+function addMissingAppearances(testimonials) {
+  if (testimonials.every((testimonial) => isValidAppearance(testimonial.appearance))) {
+    return testimonials
+  }
+
+  const oldestFirst = [...testimonials].reverse()
+  let previousAppearance = null
+  const updatedOldestFirst = oldestFirst.map((testimonial) => {
+    const appearance = isValidAppearance(testimonial.appearance)
+      ? testimonial.appearance
+      : createRandomAppearance(previousAppearance)
+    previousAppearance = appearance
+    return { ...testimonial, appearance }
+  })
+
+  const updatedTestimonials = updatedOldestFirst.reverse()
+  try {
+    writeStoredTestimonials(updatedTestimonials)
+  } catch {
+    // Sem armazenamento a aparência só vale até recarregar a página
+  }
+  return updatedTestimonials
 }
 
 function writeStoredTestimonials(testimonials) {
@@ -41,17 +70,18 @@ function sortNewestFirst(testimonials) {
 /**
  * Busca todos os depoimentos do mural, do mais recente para o mais antigo.
  *
- * @returns {Promise<Array<{ id: string, message: string, author: string | null, createdAt: string }>>}
+ * @returns {Promise<Array<{ id: string, message: string, author: string | null, createdAt: string, appearance?: object }>>}
  */
 export async function fetchTestimonials() {
-  return sortNewestFirst([...readStoredTestimonials(), ...sampleTestimonials])
+  const storedTestimonials = addMissingAppearances(readStoredTestimonials())
+  return sortNewestFirst([...storedTestimonials, ...sampleTestimonials])
 }
 
 /**
  * Envia um novo depoimento.
  *
  * @param {{ message: string, author?: string }} draft campos preenchidos no formulário
- * @returns {Promise<{ id: string, message: string, author: string | null, createdAt: string }>} depoimento salvo
+ * @returns {Promise<{ id: string, message: string, author: string | null, createdAt: string, appearance: object }>} depoimento salvo
  * @throws {Error} quando o depoimento é inválido ou não pode ser salvo
  */
 export async function submitTestimonial(draft) {
@@ -62,12 +92,15 @@ export async function submitTestimonial(draft) {
     throw new Error(validationError)
   }
 
+  const storedTestimonials = readStoredTestimonials()
   const savedTestimonial = {
     id: createTestimonialId(),
     ...testimonial,
     createdAt: new Date().toISOString(),
+    // Aparência sorteada agora e salva junto, para o post-it manter sempre o mesmo jeito
+    appearance: createRandomAppearance(storedTestimonials[0]?.appearance),
   }
 
-  writeStoredTestimonials([savedTestimonial, ...readStoredTestimonials()])
+  writeStoredTestimonials([savedTestimonial, ...storedTestimonials])
   return savedTestimonial
 }
