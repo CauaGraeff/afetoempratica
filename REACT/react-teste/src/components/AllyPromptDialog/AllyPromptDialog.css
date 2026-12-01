@@ -1,0 +1,189 @@
+/* Aviso no estilo balão de fala de quadrinho: borda preta grossa, sombra chapada e um rabinho embaixo */
+.ally-prompt {
+  --bubble-border: 4px;
+  --bubble-ink: #000;
+
+  box-sizing: border-box;
+  width: min(480px, calc(100% - 32px));
+  max-width: none;
+  padding: 0 28px 28px;
+  border: var(--bubble-border) solid var(--bubble-ink);
+  border-radius: 28px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 6px 6px 0 var(--bubble-ink);
+  text-align: center;
+  overflow: visible;
+}
+
+/* Rabinho do balão: um triângulo preto (contorno) com outro da cor do fundo por dentro.
+   Os dois começam na borda de baixo, então o fundo "abre" a borda onde o rabinho sai. */
+.ally-prompt::before,
+.ally-prompt::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  clip-path: polygon(0 0, 100% 0, 6% 100%);
+}
+
+.ally-prompt::before {
+  left: 72px;
+  width: 56px;
+  height: 46px;
+  background: var(--bubble-ink);
+}
+
+.ally-prompt::after {
+  left: calc(72px + var(--bubble-border) * 1.6);
+  width: calc(56px - var(--bubble-border) * 3.6);
+  height: calc(46px - var(--bubble-border) * 2.8);
+  margin-top: -1px;
+  background: var(--surface);
+}
+
+/* Ilustração que ocupa o topo do aviso de ponta a ponta, sobre um brilho suave em arco-íris */
+.ally-prompt__illustration {
+  position: relative;
+  isolation: isolate;
+  margin: 0 -28px 12px;
+  padding: 28px 16px 8px;
+}
+
+/* Brilho arco-íris atrás das pessoas, contido na área da ilustração e sumindo antes das bordas */
+.ally-prompt__illustration::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent-gradient);
+  opacity: 0.45;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 15%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 15%, transparent 100%);
+}
+
+.ally-prompt__illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ally-prompt:focus {
+  outline: none;
+}
+
+.ally-prompt[open] {
+  animation: ally-prompt-enter 0.25s ease-out;
+}
+
+.ally-prompt::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.ally-prompt__question {
+  margin: 0 0 24px;
+  color: var(--text-h);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+
+.ally-prompt__options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Botões com borda arco-íris: o fundo cobre o centro e o degradê aparece só na borda */
+.ally-prompt__option {
+  /* Cor de cada resposta, aplicada ao passar o mouse ou focar o botão */
+  --option-color: var(--text-h);
+  --option-text: var(--surface);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  padding: 10px 22px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-h);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    color 0.15s ease;
+  box-shadow: var(--button-shadow);
+}
+
+.ally-prompt__option--positive {
+  --option-color: #1f9d55;
+  --option-text: #fff;
+}
+
+.ally-prompt__option--negative {
+  --option-color: #d62828;
+  --option-text: #fff;
+}
+
+.ally-prompt__option--neutral {
+  --option-color: #ffd60a;
+  --option-text: #1a1420;
+}
+
+/* O ícone fica escondido e se abre ao lado do texto quando o botão é destacado */
+.ally-prompt__option-icon {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 0;
+  margin-right: 0;
+  opacity: 0;
+  font-size: 1.1em;
+  line-height: 1;
+  transition:
+    max-width 0.15s ease,
+    margin-right 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.ally-prompt__option:hover,
+.ally-prompt__option:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--option-color);
+  background: var(--option-color);
+  color: var(--option-text);
+}
+
+.ally-prompt__option:hover .ally-prompt__option-icon,
+.ally-prompt__option:focus-visible .ally-prompt__option-icon {
+  max-width: 1.2em;
+  margin-right: 6px;
+  opacity: 1;
+}
+
+.ally-prompt__option:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@keyframes ally-prompt-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ally-prompt[open] {
+    animation: none;
+  }
+
+  .ally-prompt__option,
+  .ally-prompt__option-icon {
+    transition: none;
+  }
+}

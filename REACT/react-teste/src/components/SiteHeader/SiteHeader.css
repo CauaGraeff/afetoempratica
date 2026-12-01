@@ -1,0 +1,115 @@
+/* Header branca presa no topo: os itens do menu são segmentos que ocupam toda a altura da barra.
+   Com sticky ela continua visível ao rolar, mas ocupa seu próprio espaço, então nada fica escondido embaixo dela. */
+.site-header {
+  --header-height: 48px;
+
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding-left: clamp(16px, 4vw, 48px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  font-family: var(--logo);
+  color: #1b1b23;
+  font-weight: 400;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+}
+
+.site-header__menu {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header__menu li {
+  display: flex;
+}
+
+.site-header__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(14px, 2vw, 28px);
+  background: rgb(var(--item-color));
+  color: var(--on-image);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: filter 0.15s ease;
+}
+
+.site-header__link:hover,
+.site-header__link:focus-visible {
+  filter: brightness(0.88);
+}
+
+.site-header__link:focus-visible {
+  outline: 2px solid var(--on-image);
+  outline-offset: -4px;
+}
+
+/* Em telas estreitas a marca fica em cima e os itens dividem a largura toda embaixo */
+@media (max-width: 720px) {
+  .site-header {
+    --header-height: auto;
+
+    flex-direction: column;
+    padding-left: 0;
+  }
+
+  .site-header__brand {
+    justify-content: center;
+    padding: 6px 16px;
+    font-size: 1.2rem;
+  }
+
+  .site-header__menu {
+    flex: 1;
+  }
+
+  .site-header__menu li {
+    flex: 1;
+  }
+
+  .site-header__link {
+    flex: 1;
+    padding: 9px 4px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header__link {
+    transition: none;
+  }
+}
+
+/* Cada item do menu recebe uma cor da bandeira, repetindo a sequência se houver mais de 6 */
+.site-header__menu li:nth-child(6n + 1) { --item-color: var(--pride-red); }
+.site-header__menu li:nth-child(6n + 2) { --item-color: var(--pride-orange); }
+.site-header__menu li:nth-child(6n + 3) { --item-color: var(--pride-yellow); }
+
+/* Sem sombra, o texto branco some no amarelo; por isso esse item usa texto escuro */
+.site-header__menu li:nth-child(6n + 3) .site-header__link { color: #1b1b23; }
+.site-header__menu li:nth-child(6n + 4) { --item-color: var(--pride-green); }
+.site-header__menu li:nth-child(6n + 5) { --item-color: var(--pride-blue); }
+.site-header__menu li:nth-child(6n + 6) { --item-color: var(--pride-purple); }

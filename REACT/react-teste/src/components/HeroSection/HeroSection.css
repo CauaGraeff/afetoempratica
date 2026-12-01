@@ -1,0 +1,152 @@
+.hero-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: min(60svh, 950px);
+  padding: 40px 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--accent-gradient);
+  text-align: center;
+}
+
+/*
+ * Imagem em tamanho natural, mais alta que o hero: começa mostrando o topo (as cabeças)
+ * e o hook useParallaxScroll a desliza para cima até a base conforme a rolagem.
+ * A altura mínima garante sobra para o efeito também em telas estreitas.
+ */
+.hero-section__background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -2;
+  width: 100%;
+  height: auto;
+  min-height: 170%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* Escurece levemente a imagem para manter o texto legível */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Degradê no fim do hero, fundindo a imagem com o fundo da página em vez de um corte seco.
+   As paradas seguem uma curva suave (começa e termina devagar), o que evita a "faixa" visível de um degradê linear. */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 70%;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 0%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 3%, transparent) 10%,
+    color-mix(in srgb, var(--bg) 10%, transparent) 20%,
+    color-mix(in srgb, var(--bg) 22%, transparent) 30%,
+    color-mix(in srgb, var(--bg) 35%, transparent) 40%,
+    color-mix(in srgb, var(--bg) 50%, transparent) 50%,
+    color-mix(in srgb, var(--bg) 65%, transparent) 60%,
+    color-mix(in srgb, var(--bg) 78%, transparent) 70%,
+    color-mix(in srgb, var(--bg) 90%, transparent) 80%,
+    color-mix(in srgb, var(--bg) 97%, transparent) 90%,
+    color-mix(in srgb, var(--bg) 100%, transparent) 100%
+  );
+}
+
+.hero-section__title,
+.hero-section__action {
+  position: relative;
+}
+
+.hero-section__title {
+  margin: 0;
+  color: var(--on-image);
+  font-family: var(--logo);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-shadow:
+    4px 4px 0 rgba(0, 0, 0, 0.45),
+    6px 6px 16px rgba(0, 0, 0, 0.6);
+}
+
+.hero-section__action {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 28px;
+  /* Borda preta grossa e sombra chapada, no mesmo estilo do balão de fala do aviso */
+  border: 4px solid #000;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(var(--pride-red), var(--glass-alpha)),
+      rgba(var(--pride-orange), var(--glass-alpha)),
+      rgba(var(--pride-yellow), var(--glass-alpha)),
+      rgba(var(--pride-green), var(--glass-alpha)),
+      rgba(var(--pride-blue), var(--glass-alpha)),
+      rgba(var(--pride-purple), var(--glass-alpha))
+    ),
+    var(--glass-scrim);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--on-image);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 6px 6px 0 #000;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.hero-section__action:hover,
+.hero-section__action:focus-visible {
+  transform: translateY(-2px);
+  /* Ao destacar, o botão fica azul, a cor da Residência Fullstack */
+  background: var(--project-blue);
+}
+
+/* Logo escondido que se abre ao lado do texto quando o botão é destacado */
+.hero-section__action-icon {
+  width: 22px;
+  height: 22px;
+  max-width: 0;
+  margin-right: 0;
+  opacity: 0;
+  transition:
+    max-width 0.15s ease,
+    margin-right 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.hero-section__action:hover .hero-section__action-icon,
+.hero-section__action:focus-visible .hero-section__action-icon {
+  max-width: 22px;
+  margin-right: 8px;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section__action,
+  .hero-section__action-icon {
+    transition: none;
+  }
+}
+
+.hero-section__action:focus-visible {
+  outline: 2px solid var(--on-image);
+  outline-offset: 3px;
+}

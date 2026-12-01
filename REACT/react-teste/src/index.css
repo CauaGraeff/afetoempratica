@@ -1,26 +1,50 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
+  --text: #4b4553;
+  --text-h: #1a1420;
   --bg: #fff;
+  --surface: #fff;
   --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  /* Cor de destaque do site: degradê arco-íris, em tons mais escuros para contrastar com o fundo claro */
+  --accent-gradient: linear-gradient(90deg, #c40000, #d65f00, #b38f00, #0a7a2f, #0047d6, #7a0a8c);
+  --focus-ring: var(--text-h);
+  --on-image: #fff;
+  /* Azul de destaque do botão do projeto, combinando com o logo da Residência Fullstack */
+  --project-blue: #0094d6;
+
+  /* Cores da bandeira LGBTQIA+ (arco-íris de 6 faixas), em RGB para aplicar transparência */
+  --pride-red: 228, 3, 3;
+  --pride-orange: 255, 140, 0;
+  --pride-yellow: 255, 237, 0;
+  --pride-green: 0, 128, 38;
+  --pride-blue: 0, 77, 255;
+  --pride-purple: 117, 7, 135;
+
+  /* Botões translúcidos com desfoque (efeito de vidro) sobre a imagem */
+  --glass-alpha: 0.55;
+  --glass-scrim: rgba(0, 0, 0, 0.2);
+  --glass-blur: blur(10px);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.55), 3px 3px 6px rgba(0, 0, 0, 0.6);
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Sombras deslocadas para baixo e para a direita, no mesmo sentido das sombras de texto */
+  --button-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3), 4px 5px 12px rgba(0, 0, 0, 0.25);
+  --card-shadow: 4px 4px 0 rgba(0, 0, 0, 0.08), 6px 8px 18px rgba(0, 0, 0, 0.1);
+  --card-shadow-hover: 6px 6px 0 rgba(0, 0, 0, 0.1), 10px 12px 24px rgba(0, 0, 0, 0.14);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
+  /* Shrikhand no logo, Outfit nos títulos, DM Sans na interface, Source Sans 3 nos textos corridos e Caveat nos post-its */
+  --logo: 'Shrikhand', 'Outfit', system-ui, sans-serif;
+  --heading: 'Outfit', system-ui, sans-serif;
+  --sans: 'DM Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --body: 'Source Sans 3', system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* Letra de mão nos post-its do Mural */
+  --handwriting: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
+
+  font: 18px/1.5 var(--sans);
   color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
-  font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -32,21 +56,29 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
+    --text: #b6b0bf;
     --text-h: #f3f4f6;
     --bg: #16171d;
+    --surface: #1f2028;
     --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
+    /* Tons mais claros do arco-íris para contrastar com o fundo escuro */
+    --accent-gradient: linear-gradient(90deg, #ff6b6b, #ffa94d, #ffe066, #69db7c, #74a7ff, #d08cff);
     --shadow:
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    --button-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5), 4px 5px 12px rgba(0, 0, 0, 0.45);
+    --card-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35), 6px 8px 18px rgba(0, 0, 0, 0.35);
+    --card-shadow-hover: 6px 6px 0 rgba(0, 0, 0, 0.4), 10px 12px 24px rgba(0, 0, 0, 0.45);
   }
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+/* Âncoras param abaixo da header presa no topo (no celular ela tem duas linhas) */
+html {
+  scroll-padding-top: 56px;
+}
+
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 96px;
   }
 }
 
@@ -55,57 +87,16 @@ body {
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
+  position: relative;
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
 }
 
 h1,
 h2 {
   font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
+/* Textos corridos (parágrafos e descrições) usam a fonte de leitura */
 p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  font-family: var(--body);
 }
