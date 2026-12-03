@@ -1,6 +1,5 @@
 package org.example.service;
 
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.DTO.AnaliseOfensa;
 import org.springframework.stereotype.Service;
@@ -8,21 +7,19 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class ModeracaoService {
-
+public class ModerationService {
     private final GeminiService geminiService;
     private final ObjectMapper objectMapper;
 
-    public ModeracaoService(GeminiService geminiService, ObjectMapper objectMapper) {
+    public ModerationService(GeminiService geminiService, ObjectMapper objectMapper) {
         this.geminiService = geminiService;
         this.objectMapper = objectMapper;
     }
 
-    public AnaliseOfensa analisarTexto(String texto) {
+    public AnaliseOfensa analisarOfensa(String texto) {
         if (texto == null || texto.isBlank()) {
-            return new AnaliseOfensa(false, "NENHUMA", List.of(), "Texto vazio");
+            return new AnaliseOfensa(false, "Nenhuma", List.of(), "Descrição vazia");
         }
-
         String prompt = """
                 Analise o texto abaixo e identifique se há ofensa, discurso de ódio, ameaça, assédio ou xingamento.
                 Responda APENAS um JSON válido sem markdown neste exato formato:
@@ -33,17 +30,15 @@ public class ModeracaoService {
 
                 Texto: "%s"
                 """.formatted(texto);
-
-        try {
-            String respostaIa = geminiService.perguntar(prompt);
-            String jsonLimpo = respostaIa
-                    .replace("```json", "")
-                    .replace("```", "")
+        try{
+            String respostaBruta = geminiService.perguntar(prompt);
+            String respostaLimpa = respostaBruta
+                    .replace("'''json", "")
+                    .replace("'''", "")
                     .trim();
-
-            return objectMapper.readValue(jsonLimpo, AnaliseOfensa.class);
+            return objectMapper.readValue(respostaLimpa, AnaliseOfensa.class);
         } catch (Exception e) {
-            return new AnaliseOfensa(false, "NENHUMA", List.of("ERRO_ANALISE"), "Falha ao analisar com IA");
+            return new AnaliseOfensa(false, "Media", List.of("ERRO_ANALISE"), "Falha ao classificar o nível de ofensa");
         }
     }
 }
