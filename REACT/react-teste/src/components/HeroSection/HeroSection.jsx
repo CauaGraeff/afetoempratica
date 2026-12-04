@@ -6,7 +6,13 @@ import './HeroSection.css'
  * Topo da página com imagem em parallax, título e um botão opcional.
  * Quando actionIcon é informado, o ícone aparece ao lado do texto ao destacar o botão.
  */
-function HeroSection({ title, actionLabel, actionHref, actionIcon }) {
+function HeroSection({
+  title,
+  actionLabel,
+  actionHref,
+  actionIcon,
+  onActionClick,
+}) {
   const backgroundRef = useParallaxScroll()
 
   return (
@@ -19,7 +25,7 @@ function HeroSection({ title, actionLabel, actionHref, actionIcon }) {
       />
       <h1 className="hero-section__title">{title}</h1>
       {actionLabel && (
-        <a className="hero-section__action" href={actionHref}>
+        <a className="hero-section__action" href={actionHref} onClick={onActionClick}>
           {actionIcon && (
             <img
               className="hero-section__action-icon"

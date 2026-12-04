@@ -33,12 +33,30 @@ function useParallaxScroll() {
     const container = image.parentElement
     const reducedMotionQuery = window.matchMedia(REDUCED_MOTION_QUERY)
     let animationFrameId = null
+    let currentOffset = 0
+    let targetOffset = 0
 
     const applyOffset = () => {
       animationFrameId = null
       const hiddenImageHeight = Math.max(image.offsetHeight - container.offsetHeight, 0)
       const progress = reducedMotionQuery.matches ? 0 : getScrollProgress(container)
-      image.style.transform = `translate3d(0, ${-progress * hiddenImageHeight}px, 0)`
+      targetOffset = -progress * hiddenImageHeight
+
+      if (reducedMotionQuery.matches) {
+        currentOffset = targetOffset
+        image.style.transform = `translate3d(0, ${currentOffset}px, 0)`
+        return
+      }
+
+      const distance = targetOffset - currentOffset
+      if (Math.abs(distance) < 0.1) {
+        currentOffset = targetOffset
+      } else {
+        currentOffset += distance * 0.015
+        animationFrameId = window.requestAnimationFrame(applyOffset)
+      }
+
+      image.style.transform = `translate3d(0, ${currentOffset}px, 0)`
     }
 
     // Agenda a atualização para o próximo quadro, evitando cálculos repetidos durante a rolagem

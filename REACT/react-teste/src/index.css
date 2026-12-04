@@ -74,6 +74,8 @@
 /* Âncoras param abaixo da header presa no topo (no celular ela tem duas linhas) */
 html {
   scroll-padding-top: 56px;
+  scroll-behavior: auto;
+  scroll-snap-type: y mandatory;
 }
 
 @media (max-width: 720px) {

@@ -1,0 +1,30 @@
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #101116;
+  background-image:
+    radial-gradient(ellipse at 18% 68%, color-mix(in srgb, var(--aurora-color-start) 40%, transparent), transparent 48%),
+    radial-gradient(ellipse at 70% 75%, color-mix(in srgb, var(--aurora-color-end) 38%, transparent), transparent 48%),
+    radial-gradient(ellipse at 46% 62%, color-mix(in srgb, var(--aurora-color-middle) 38%, transparent), transparent 52%);
+}
+
+.aurora::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--aurora-edge-color, #101116) 0%,
+    transparent 18%,
+    transparent 82%,
+    #101116 100%
+  );
+  content: '';
+  pointer-events: none;
+}
+
+.aurora__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
