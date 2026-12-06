@@ -1,0 +1,7 @@
+org\example\DTO\AnaliseOfensa.class
+org\example\Main.class
+org\example\service\ModerationService.class
+org\example\DetectionOfensive.class
+org\example\DTO\Comentario.class
+org\example\entity\TabelaOfensiva.class
+org\example\service\GeminiService.class
