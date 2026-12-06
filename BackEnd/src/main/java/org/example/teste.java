@@ -1,5 +1,6 @@
 package org.example;
 
+import org.example.service.GeminiService;
 import org.springframework.boot.SpringBootConfiguration;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.WebApplicationType;
@@ -14,14 +15,14 @@ import org.springframework.context.annotation.Import;
         DataSourceAutoConfiguration.class,
         HibernateJpaAutoConfiguration.class
 })
-@Import(GeminiService2.class)
+@Import(GeminiService.class)
 public class teste {
     public static void main(String[] args) {
         SpringApplication application = new SpringApplication(teste.class);
         application.setWebApplicationType(WebApplicationType.NONE);
 
         try (ConfigurableApplicationContext context = application.run(args)) {
-            GeminiService2 geminiService = context.getBean(GeminiService2.class);
+            GeminiService geminiService = context.getBean(GeminiService.class);
             System.out.println("Chamando a API Gemini...");
             String response;
             try {
