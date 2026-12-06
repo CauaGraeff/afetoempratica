@@ -1,5 +1,11 @@
-FROM eclipse-temurin:21-jdk
-WORKDIR /app
-COPY Main.java .
-RUN javac Main.java
-CMD ["java", "Main"]
+FROM maven:3.9-eclipse-temurin-21-alpine AS build
+COPY pom.xml .
+COPY src ./src
+RUN mvn clean package -DskipTests
+
+FROM eclipse-temurin:21-alpine
+COPY --from=build /target/BackEnd-1.0-SNAPSHOT.jar app.jar
+EXPOSE 8081
+CMD ["java", "-jar", "app.jar"]
+
+
