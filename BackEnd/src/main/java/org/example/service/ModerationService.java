@@ -31,7 +31,7 @@ public class ModerationService {
                 Texto: "%s"
                 """.formatted(texto);
         try{
-            String respostaBruta = geminiService.perguntar(prompt);
+            String respostaBruta = geminiService.ask(prompt);
             String respostaLimpa = respostaBruta
                     .replace("'''json", "")
                     .replace("'''", "")
