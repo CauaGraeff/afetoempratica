@@ -2,6 +2,8 @@ package org.example.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.DTO.AnaliseOfensa;
+import org.example.entity.TabelaComentario;
+import org.example.interfaces.ComentarioRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,10 +12,11 @@ import java.util.List;
 public class ModerationService {
     private final GeminiService geminiService;
     private final ObjectMapper objectMapper;
-
-    public ModerationService(GeminiService geminiService, ObjectMapper objectMapper) {
+    private final ComentarioRepository comentarioRepository;
+    public ModerationService(GeminiService geminiService, ObjectMapper objectMapper, ComentarioRepository comentarioRepository) {
         this.geminiService = geminiService;
         this.objectMapper = objectMapper;
+        this.comentarioRepository = comentarioRepository;
     }
 
     public AnaliseOfensa analisarOfensa(String texto) {
@@ -39,6 +42,18 @@ public class ModerationService {
             return objectMapper.readValue(respostaLimpa, AnaliseOfensa.class);
         } catch (Exception e) {
             return new AnaliseOfensa(false, "Media", List.of("ERRO_ANALISE"), "Falha ao classificar o nível de ofensa");
+        }
+    }
+    public String definicao(String texto) {
+        AnaliseOfensa resultado = analisarOfensa(texto);
+        if (!resultado.ofensivo()) {
+            TabelaComentario tabelaComentario = new TabelaComentario();
+            tabelaComentario.setComentario(texto);
+            comentarioRepository.save(tabelaComentario);
+            return resultado.motivo();
+        }
+        else {
+            return resultado.motivo();
         }
     }
 }

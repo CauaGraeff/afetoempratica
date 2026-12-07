@@ -15,8 +15,8 @@ public class ModeracaoController {
     }
 
     @PostMapping("/analisar")
-    public AnaliseOfensa analisarTexto(@RequestBody TextoRequest request) {
-        return moderationService.analisarOfensa(request.texto());
+    public String analisarTexto(@RequestBody TextoRequest request) {
+        return moderationService.definicao(request.texto());
     }
 
     public record TextoRequest(String texto) {
