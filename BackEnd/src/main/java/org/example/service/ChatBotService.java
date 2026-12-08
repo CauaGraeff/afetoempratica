@@ -2,22 +2,38 @@ package org.example.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.DTO.RespostaChat;
+import org.example.entity.TabelaOrientacao;
+import org.example.interfaces.OrientacaoRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class ChatBotService {
     private final GeminiService geminiService;
     private final ObjectMapper objectMapper;
+    private final OrientacaoRepository orientacaoRepository;
 
-    public ChatBotService(GeminiService geminiService, ObjectMapper objectMapper) {
+
+    public ChatBotService(GeminiService geminiService, ObjectMapper objectMapper, OrientacaoRepository orientacaoRepository) {
         this.geminiService = geminiService;
         this.objectMapper = objectMapper;
+        this.orientacaoRepository = orientacaoRepository;
+
     }
 
     public RespostaChat resposta(String texto) {
         if (texto == null || texto.isBlank()) {
             return new RespostaChat(null,false);
         }
+        TabelaOrientacao tabelaOrientacao = new TabelaOrientacao();
+        List<TabelaOrientacao> orientacoes = orientacaoRepository.findAll();
+        String listaOrientacoes = orientacoes.stream()
+                .map(orientacao -> "- " + orientacao.getTitulo() + ": " + orientacao.getIntroducao())
+                .collect(Collectors.joining("\n"));
+
+
         String prompt = """
             Você é um assistente virtual do projeto Afeto em Prática. Sua função é acolher e orientar pessoas que estão tentando lidar com uma situação envolvendo um familiar ou amigo que compartilhou sua orientação sexual ou identidade de gênero.
 
@@ -33,10 +49,12 @@ public class ChatBotService {
 
             Situação relatada:
             %s
-
+            
+            Faça a sua resposta com base na lista:
+            %s
             Materiais relevantes encontrados na base de conhecimento:
             [INSERIR OS TRECHOS RECUPERADOS OU INFORMAR QUE NENHUM FOI ENCONTRADO]
-            """.formatted(texto);
+            """.formatted(texto, listaOrientacoes);
 
         try {
             String respostaBruta = geminiService.ask(prompt);
