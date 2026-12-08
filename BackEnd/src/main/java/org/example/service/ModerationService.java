@@ -18,12 +18,12 @@ public class ModerationService {
 
     public AnaliseOfensa analisarOfensa(String texto) {
         if (texto == null || texto.isBlank()) {
-            return new AnaliseOfensa(false, "Nenhuma", List.of(), "Descrição vazia");
+            return new AnaliseOfensa(false, false, "Nenhuma", List.of(), "Descrição vazia");
         }
         String prompt = """
-                Analise o texto abaixo e identifique se há ofensa, discurso de ódio, ameaça, assédio ou xingamento.
+                Analise o texto abaixo e identifique se há ofensa, discurso de ódio, ameaça, assédio, xingamento ou spam    .
                 Responda APENAS um JSON válido sem markdown neste exato formato:
-                {"ofensivo": false, "severidade": "NENHUMA", "categorias": [], "motivo": "explicação curta"}
+                {"ofensivo": false, "spam": false, "severidade": "NENHUMA", "categorias": [], "motivo": "explicação curta"}
 
                 Valores válidos para severidade: NENHUMA, BAIXA, MEDIA, ALTA.
                 Exemplos de categorias: XINGAMENTO, AMEACA, DISCURSO_DE_ODIO, ASSEDIO, SPAM.

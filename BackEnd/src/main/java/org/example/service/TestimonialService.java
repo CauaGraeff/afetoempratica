@@ -40,7 +40,7 @@ public class TestimonialService {
         String message = request.message().trim();
         var moderation = moderationService.analisarOfensa(message);
 
-        if (moderation.ofensivo()) {
+        if (moderation.ofensivo() || moderation.spam()) {
             return new TestimonialSubmissionResponse(false, null, REJECTED_MESSAGE);
         }
 
