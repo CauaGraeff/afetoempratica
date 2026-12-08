@@ -60,8 +60,11 @@ function TestimonialForm({ onSubmit }) {
       setMessage('')
       setAuthor('')
       setFeedback({ type: FEEDBACK_TYPE.success, text: TESTIMONIAL_SUCCESS_MESSAGE })
-    } catch {
-      setFeedback({ type: FEEDBACK_TYPE.error, text: TESTIMONIAL_ERROR_MESSAGE })
+    } catch (error) {
+      setFeedback({
+        type: FEEDBACK_TYPE.error,
+        text: error instanceof Error ? error.message : TESTIMONIAL_ERROR_MESSAGE,
+      })
     } finally {
       setIsSubmitting(false)
     }

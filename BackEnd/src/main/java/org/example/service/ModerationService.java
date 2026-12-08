@@ -2,8 +2,7 @@ package org.example.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.DTO.AnaliseOfensa;
-import org.example.entity.TabelaComentario;
-import org.example.interfaces.ComentarioRepository;
+import org.example.exception.ModerationUnavailableException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,11 +11,9 @@ import java.util.List;
 public class ModerationService {
     private final GeminiService geminiService;
     private final ObjectMapper objectMapper;
-    private final ComentarioRepository comentarioRepository;
-    public ModerationService(GeminiService geminiService, ObjectMapper objectMapper, ComentarioRepository comentarioRepository) {
+    public ModerationService(GeminiService geminiService, ObjectMapper objectMapper) {
         this.geminiService = geminiService;
         this.objectMapper = objectMapper;
-        this.comentarioRepository = comentarioRepository;
     }
 
     public AnaliseOfensa analisarOfensa(String texto) {
@@ -31,29 +28,27 @@ public class ModerationService {
                 Valores válidos para severidade: NENHUMA, BAIXA, MEDIA, ALTA.
                 Exemplos de categorias: XINGAMENTO, AMEACA, DISCURSO_DE_ODIO, ASSEDIO, SPAM.
 
-                Texto: "%s"
+                <depoimento>
+                %s
+                </depoimento>
                 """.formatted(texto);
-        try{
+        try {
             String respostaBruta = geminiService.ask(prompt);
             String respostaLimpa = respostaBruta
-                    .replace("'''json", "")
-                    .replace("'''", "")
+                    .replaceFirst("^\\s*```(?:json)?\\s*", "")
+                    .replaceFirst("\\s*```\\s*$", "")
                     .trim();
-            return objectMapper.readValue(respostaLimpa, AnaliseOfensa.class);
+            AnaliseOfensa resultado = objectMapper.readValue(respostaLimpa, AnaliseOfensa.class);
+            if (resultado == null) {
+                throw new IllegalStateException("A análise retornou uma resposta vazia.");
+            }
+            return resultado;
         } catch (Exception e) {
-            return new AnaliseOfensa(false, "Media", List.of("ERRO_ANALISE"), "Falha ao classificar o nível de ofensa");
+            throw new ModerationUnavailableException("Não foi possível moderar o depoimento.", e);
         }
     }
+
     public String definicao(String texto) {
-        AnaliseOfensa resultado = analisarOfensa(texto);
-        if (!resultado.ofensivo()) {
-            TabelaComentario tabelaComentario = new TabelaComentario();
-            tabelaComentario.setComentario(texto);
-            comentarioRepository.save(tabelaComentario);
-            return resultado.motivo();
-        }
-        else {
-            return resultado.motivo();
-        }
+        return analisarOfensa(texto).motivo();
     }
 }

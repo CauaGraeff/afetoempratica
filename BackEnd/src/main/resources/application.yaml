@@ -1,8 +1,18 @@
 spring:
   config:
-    import: "file:${user.dir}/BackEnd/Dados.env[.properties]"
+    import: "optional:file:./BackEnd/Dados.env[.properties],optional:file:./Dados.env[.properties]"
   application:
     name: spring-gemini-ai
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/${POSTGRES_DB}}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
 
   ai:
     model:
@@ -12,6 +22,10 @@ spring:
         api-key: ${GEMINI_API_KEY}
         chat:
           options:
-            model: ${GEMINI_API_MODEL}
+            model: ${GEMINI_API_MODEL:gemini-2.0-flash}
 server:
   port: 8081
+
+app:
+  cors:
+    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173}

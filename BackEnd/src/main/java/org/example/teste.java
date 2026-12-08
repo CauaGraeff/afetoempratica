@@ -9,8 +9,10 @@ import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 import org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.Profile;
 
 @SpringBootConfiguration
+@Profile("manual-gemini-test")
 @EnableAutoConfiguration(exclude = {
         DataSourceAutoConfiguration.class,
         HibernateJpaAutoConfiguration.class
@@ -20,6 +22,7 @@ public class teste {
     public static void main(String[] args) {
         SpringApplication application = new SpringApplication(teste.class);
         application.setWebApplicationType(WebApplicationType.NONE);
+        application.setAdditionalProfiles("manual-gemini-test");
 
         try (ConfigurableApplicationContext context = application.run(args)) {
             GeminiService geminiService = context.getBean(GeminiService.class);
