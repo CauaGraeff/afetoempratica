@@ -24,6 +24,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:?Configure POSTGRES_DB em BackEnd/Dados.env}
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:5173}
+      SERVER_PORT: 8081
     depends_on:
       postgres:
         condition: service_healthy
