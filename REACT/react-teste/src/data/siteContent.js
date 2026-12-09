@@ -1,20 +1,26 @@
 // Conteúdo provisório da landing page.
-// Os itens do menu e os cards são placeholders e serão preenchidos com o conteúdo definitivo depois.
+// O menu contém links para Mural e Guias; os itens restantes e os cards são placeholders.
 
-import { MURAL_PATH, buildPageHref } from './routes'
+import { GUIDES_PATH, MURAL_PATH, buildPageHref } from './routes'
 
 export const SITE_NAME = 'Afeto em Prática'
 export const MURAL_TITLE = 'Mural'
+export const GUIDES_TITLE = 'Guias'
 
-const NAVIGATION_PLACEHOLDER_COUNT = 6
+const NAVIGATION_ITEM_COUNT = 6
 const TOPIC_CARD_PLACEHOLDER_COUNT = 6
 
-// O primeiro item leva ao Mural; os demais seguem como placeholders
+// Os dois primeiros itens levam a páginas reais; os demais permanecem placeholders
 export const navigationItems = [
   { id: 'nav-item-mural', label: MURAL_TITLE, href: buildPageHref(MURAL_PATH) },
-  ...Array.from({ length: NAVIGATION_PLACEHOLDER_COUNT - 1 }, (_, index) => ({
-    id: `nav-item-${index + 2}`,
-    label: `Item ${index + 2}`,
+  {
+    id: 'nav-item-guides',
+    label: GUIDES_TITLE,
+    href: buildPageHref(GUIDES_PATH),
+  },
+  ...Array.from({ length: NAVIGATION_ITEM_COUNT - 2 }, (_, index) => ({
+    id: `nav-item-${index + 3}`,
+    label: `Item ${index + 3}`,
     href: '#',
   })),
 ]

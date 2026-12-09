@@ -9,7 +9,12 @@ import {
   allyPromptOptions,
 } from '../data/allyPromptContent'
 import { relationshipLevels } from '../data/relationshipScenarios'
-import { ALLY_GUIDE_PATH, HOME_PATH, buildPageHref } from '../data/routes'
+import {
+  ALLY_GUIDE_PATH,
+  GUIDES_PATH,
+  HOME_PATH,
+  buildPageHref,
+} from '../data/routes'
 import fullstackResidencyLogo from '../assets/fullstack-residency-logo.svg'
 import familyTitleGif from '../assets/family-title.gif'
 import friendTitleGif from '../assets/friend-title.gif'
@@ -165,9 +170,12 @@ function LandingPage() {
             <p className="landing-page__guides-text">
               Caso ainda tenha alguma dúvida ou deseje aprender mais, confira os guias presentes.
             </p>
-            <button className="landing-page__guides-button" type="button" disabled>
+            <a
+              className="landing-page__guides-link"
+              href={buildPageHref(GUIDES_PATH)}
+            >
               Guias
-            </button>
+            </a>
           </section>
         </section>
       </main>
