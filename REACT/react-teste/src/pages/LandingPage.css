@@ -2,8 +2,6 @@
   min-height: 60svh;
   padding: 48px 16px 64px;
   box-sizing: border-box;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 .landing-page__subtitle {
@@ -28,18 +26,35 @@
 }
 
 .relationship-line {
+  --card-accent-start: #ec77b7;
+  --card-accent-end: #5bc8d4;
+
   position: relative;
   display: grid;
-  grid-template-columns: minmax(420px, 430px) minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: clamp(270px, 24vw, 350px) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
   width: 100%;
-  min-height: 100svh;
+  min-height: calc(100svh - 48px);
   margin: 0 0 32px;
-  padding: 16px max(16px, calc((100vw - 1120px) / 2));
+  padding: 28px max(clamp(20px, 3.5vw, 56px), calc((100vw - 1480px) / 2)) 40px;
   box-sizing: border-box;
   isolation: isolate;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
+}
+
+.relationship-line--family {
+  --card-accent-start: #ec77b7;
+  --card-accent-end: #5bc8d4;
+}
+
+.relationship-line--friend {
+  --card-accent-start: #36c9a5;
+  --card-accent-end: #55a9e8;
+}
+
+.relationship-line--acquaintance {
+  --card-accent-start: #ffc66d;
+  --card-accent-end: #fb8464;
 }
 
 .relationship-line__header {
@@ -50,15 +65,15 @@
 
 .relationship-line__header--category {
   position: sticky;
-  top: 80px;
+  top: 76px;
   z-index: 3;
   align-self: start;
-  margin-left: calc(clamp(16px, 5.5vw, 96px) - max(16px, calc((100vw - 1120px) / 2)));
 }
 
 .relationship-line__title.relationship-line__title--gif {
-  width: min(410px, 100%);
-  height: 170px;
+  width: min(340px, 100%);
+  height: auto;
+  aspect-ratio: 410 / 170;
   padding: 0;
   overflow: hidden;
   border: 0;
@@ -94,9 +109,13 @@
 }
 
 .relationship-line__introduction {
-  margin: 8px 0 0;
-  color: var(--text);
-  font-size: 0.95rem;
+  margin: 14px 0 0;
+  color: #f3f4f6;
+  font-family: var(--heading);
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
 .conversation-grid,
@@ -105,21 +124,14 @@
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  align-self: start;
+  gap: 18px 20px;
 }
 
-.conversation-card,
-.problem-situation-card {
-  min-width: 0;
-  padding: 18px 0;
-}
-
-.conversation-card__title,
-.problem-situation-card__title {
-  margin: 0 0 14px;
-  color: var(--text-h);
-  font-family: var(--heading);
-  font-size: 1.05rem;
+.conversation-grid > .conversation-card,
+.problem-situations__grid > .conversation-card {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .conversation-card__space {
@@ -129,16 +141,15 @@
 .problem-situations {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(420px, 430px) minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: clamp(330px, 28vw, 410px) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
   width: auto;
   min-height: 100svh;
   margin: 0 -16px;
-  padding: 16px max(16px, calc((100vw - 1120px) / 2));
+  padding: 16px max(clamp(20px, 3.5vw, 56px), calc((100vw - 1480px) / 2));
   box-sizing: border-box;
   isolation: isolate;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 .problem-situations__header {
@@ -146,7 +157,10 @@
   top: 80px;
   z-index: 3;
   align-self: start;
-  margin-left: calc(clamp(16px, 5.5vw, 96px) - max(16px, calc((100vw - 1120px) / 2)));
+  margin-left: calc(
+    clamp(16px, 5.5vw, 96px) -
+    max(clamp(20px, 3.5vw, 56px), calc((100vw - 1480px) / 2))
+  );
   padding-top: 8px;
 }
 
@@ -154,8 +168,65 @@
   margin: 0;
 }
 
+.problem-situations__title--gif {
+  width: min(410px, 100%);
+  height: auto;
+  aspect-ratio: 410 / 170;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.problem-situations__title--gif img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .problem-situations__grid {
   grid-column: 2;
+}
+
+.landing-page__guides-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin: clamp(40px, 6vw, 80px) auto 0;
+  padding: 0 16px;
+  text-align: center;
+  scroll-snap-align: end;
+  scroll-snap-stop: always;
+  scroll-margin-bottom: 24px;
+}
+
+.landing-page__guides-text {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--text-h);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.landing-page__guides-button {
+  min-width: 140px;
+  padding: 11px 30px;
+  border: 3px solid #000;
+  border-radius: 999px;
+  background: #ffd60a;
+  color: #1a1420;
+  font-family: var(--heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: var(--button-shadow);
+  cursor: not-allowed;
+  opacity: 1;
 }
 
 @media (max-width: 960px) {
@@ -167,7 +238,6 @@
     position: relative;
     top: auto;
     display: block;
-    margin-left: calc(clamp(16px, 5.5vw, 96px) - 16px);
   }
 
   .problem-situations {
@@ -177,7 +247,6 @@
   .problem-situations__header {
     position: relative;
     top: auto;
-    margin-left: calc(clamp(16px, 5.5vw, 96px) - 16px);
   }
 
   .problem-situations__grid {

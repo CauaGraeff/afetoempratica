@@ -2,14 +2,19 @@ import { useRef } from 'react'
 import HeroSection from '../components/HeroSection/HeroSection'
 import AllyPromptDialog from '../components/AllyPromptDialog/AllyPromptDialog'
 import Aurora from '../components/Aurora/Aurora'
+import ConversationCard from '../components/ConversationCard/ConversationCard'
 import { SITE_NAME } from '../data/siteContent'
 import {
   ALLY_PROMPT_QUESTION,
   allyPromptOptions,
 } from '../data/allyPromptContent'
+import { relationshipLevels } from '../data/relationshipScenarios'
 import { ALLY_GUIDE_PATH, HOME_PATH, buildPageHref } from '../data/routes'
 import fullstackResidencyLogo from '../assets/fullstack-residency-logo.svg'
 import familyTitleGif from '../assets/family-title.gif'
+import friendTitleGif from '../assets/friend-title.gif'
+import acquaintanceTitleGif from '../assets/acquaintance-title.gif'
+import problemSituationsTitleGif from '../assets/2026-12-09-Situacoes-problema-.gif'
 import './LandingPage.css'
 
 const auroraPalettes = {
@@ -19,65 +24,46 @@ const auroraPalettes = {
   problems: ['#ff354d', '#e51d43', '#ff754f', '#ff354d'],
 }
 
-const relationshipLevels = [
-  {
-    id: 'family',
-    label: 'Familiares',
-    scenarios: [
-      { id: 'family-first-step', title: 'O que fazer primeiro?' },
-      { id: 'family-pronouns', title: 'Errei o pronome' },
-      { id: 'family-mistake', title: 'Falei besteira' },
-      { id: 'family-support', title: 'Como apoiar' },
-    ],
-  },
-  {
-    id: 'friend',
-    label: 'Amigo',
-    introduction: 'Um amigo se assumiu.',
-    scenarios: [
-      { id: 'friend-first-step', title: 'O que fazer primeiro?' },
-      { id: 'friend-pronouns', title: 'Errei o pronome' },
-      { id: 'friend-mistake', title: 'Falei besteira' },
-      { id: 'friend-support', title: 'Como apoiar' },
-    ],
-  },
-  {
-    id: 'acquaintance',
-    label: 'Conhecido',
-    introduction: 'Um conhecido se assumiu.',
-    scenarios: [
-      { id: 'acquaintance-first-step', title: 'O que fazer primeiro?' },
-      { id: 'acquaintance-pronouns', title: 'Errei o pronome' },
-      { id: 'acquaintance-mistake', title: 'Falei besteira' },
-      { id: 'acquaintance-support', title: 'Como apoiar' },
-    ],
-  },
-]
+// Mapeia a imagem de título de cada categoria
+const categoryTitleImages = {
+  family: familyTitleGif,
+  friend: friendTitleGif,
+  acquaintance: acquaintanceTitleGif,
+}
 
 const problemSituations = [
   {
     id: 'hurtful-phrases',
     title: 'O que não falar',
+    items: [
+      '“É só uma fase”, “Você nem parece” ou “tem certeza?”.',
+    ],
   },
   {
     id: 'sharing',
-    title: 'Posso contar para outras pessoas?',
-  },
-  {
-    id: 'prejudice',
-    title: 'Alguém fez uma piada preconceituosa',
-  },
-  {
-    id: 'learning',
-    title: 'Não entendo muito sobre isso',
+    title: 'Posso contar para as outras pessoas?',
+    items: [
+      'Se seu conhecido/amigo ou familiar permitir, então tudo certo; senão, não fale para ninguém e, se possível, converse com ele(a) primeiro.',
+    ],
   },
   {
     id: 'partner',
-    title: 'A pessoa levou o namorado ou a namorada',
+    title: 'A pessoa quer levar namorada ou namorado, o que eu faço?',
+    items: [
+      'Receba o casal com respeito e não faça piadas sobre sua orientação sexual.',
+    ],
   },
   {
     id: 'religion',
-    title: 'Minha religião pensa diferente',
+    title: 'Minha religião pensa diferente, e agora?',
+    items: [
+      'Manter a calma e respirar.',
+      'Ouvir o que a pessoa tem a dizer sem transformar em uma discussão religiosa.',
+      'Não usar frases como “isso é falta de Deus”, “vou orar para você mudar” ou “é só resistir à tentação”.',
+      'Entender que você pode demonstrar carinho e respeito mesmo tendo dúvidas sobre o assunto.',
+      'Não contar para ninguém sem a permissão da pessoa.',
+      'Não tentar mudar a orientação sexual ou a identidade de gênero da pessoa à força.',
+    ],
   },
 ]
 
@@ -126,11 +112,11 @@ function LandingPage() {
                 <header className="relationship-line__header relationship-line__header--category">
                   <h3
                     className={`relationship-line__title ${
-                      level.id === 'family' ? 'relationship-line__title--gif' : ''
+                      categoryTitleImages[level.id] ? 'relationship-line__title--gif' : ''
                     }`}
                   >
-                    {level.id === 'family' ? (
-                      <img src={familyTitleGif} alt="Familiares" />
+                    {categoryTitleImages[level.id] ? (
+                      <img src={categoryTitleImages[level.id]} alt={level.label} />
                     ) : (
                       level.label
                     )}
@@ -141,10 +127,11 @@ function LandingPage() {
                 </header>
                 <div className="conversation-grid">
                   {level.scenarios.map((scenario) => (
-                    <article className="conversation-card" key={scenario.id}>
-                      <h4 className="conversation-card__title">{scenario.title}</h4>
-                      <div className="conversation-card__space" aria-hidden="true" />
-                    </article>
+                    <ConversationCard
+                      key={scenario.id}
+                      title={scenario.title}
+                      items={scenario.items}
+                    />
                   ))}
                 </div>
               </section>
@@ -157,18 +144,30 @@ function LandingPage() {
               colors={auroraPalettes.problems}
             />
             <header className="problem-situations__header">
-              <h3 className="problem-situations__title" id="problem-situations-title">
-                Situações problema
+              <h3
+                className="problem-situations__title problem-situations__title--gif"
+                id="problem-situations-title"
+              >
+                <img src={problemSituationsTitleGif} alt="Situações problema" />
               </h3>
             </header>
             <div className="problem-situations__grid">
               {problemSituations.map((situation) => (
-                <article className="problem-situation-card" key={situation.id}>
-                  <h4 className="problem-situation-card__title">{situation.title}</h4>
-                  <div className="conversation-card__space" aria-hidden="true" />
-                </article>
+                <ConversationCard
+                  key={situation.id}
+                  title={situation.title}
+                  items={situation.items}
+                />
               ))}
             </div>
+          </section>
+          <section className="landing-page__guides-cta" aria-label="Guias">
+            <p className="landing-page__guides-text">
+              Caso ainda tenha alguma dúvida ou deseje aprender mais, confira os guias presentes.
+            </p>
+            <button className="landing-page__guides-button" type="button" disabled>
+              Guias
+            </button>
           </section>
         </section>
       </main>
