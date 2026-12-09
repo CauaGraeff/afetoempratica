@@ -166,15 +166,15 @@ function LandingPage() {
               ))}
             </div>
           </section>
-          <section className="landing-page__guides-cta" aria-label="Guias">
+          <section className="landing-page__guides-cta" aria-label="Guia">
             <p className="landing-page__guides-text">
-              Caso ainda tenha alguma dúvida ou deseje aprender mais, confira os guias presentes.
+              Caso ainda tenha alguma dúvida ou deseje aprender mais, confira o guia completo.
             </p>
             <a
               className="landing-page__guides-link"
               href={buildPageHref(GUIDES_PATH)}
             >
-              Guias
+              Guia
             </a>
           </section>
         </section>

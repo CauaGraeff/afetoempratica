@@ -1,0 +1,125 @@
+html:has(.emergency-page) {
+  scroll-snap-type: none;
+}
+
+.emergency-page {
+  min-height: calc(100svh - 48px);
+  padding: clamp(24px, 5vw, 64px) clamp(16px, 5vw, 64px) 72px;
+  box-sizing: border-box;
+  background: #ffd60a;
+  color: #1a1420;
+}
+
+.emergency-page__content {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.emergency-page__title {
+  margin: 0 0 8px;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+}
+
+.emergency-page__intro {
+  max-width: 760px;
+  margin: 0 0 28px;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.emergency-page__section {
+  margin-top: 24px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 3px solid #000;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 6px 6px 0 #000;
+}
+
+.emergency-page__section-title {
+  margin: 0 0 20px;
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  line-height: 1.25;
+}
+
+.emergency-page__contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+}
+
+.emergency-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  border: 2px solid #1a1420;
+  border-radius: 12px;
+  background: #fffdf0;
+}
+
+.emergency-contact__title {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: 1.25rem;
+}
+
+.emergency-contact p,
+.emergency-page__section > p {
+  margin: 0;
+  font-family: var(--body);
+}
+
+.emergency-contact__number-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 8px 16px;
+  border: 2px solid #000;
+  border-radius: 999px;
+  background: #ffd60a;
+  color: #1a1420;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.emergency-contact__source:focus-visible {
+  outline: 3px solid #1a1420;
+  outline-offset: 3px;
+}
+
+.emergency-contact__source {
+  color: #1a1420;
+  font-family: var(--body);
+  font-size: 0.9rem;
+}
+
+.emergency-page__section > p + p {
+  margin-top: 12px;
+}
+
+.emergency-page__section > .emergency-contact__number-badge {
+  margin-top: 20px;
+}
+
+.emergency-page__urgent-note {
+  margin-top: 20px !important;
+  padding: 12px 16px;
+  border-left: 5px solid #1a1420;
+  background: #fff4bf;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .emergency-page {
+    min-height: calc(100svh - 78px);
+    padding-bottom: 48px;
+  }
+
+  .emergency-page__section {
+    border-radius: 12px;
+  }
+}

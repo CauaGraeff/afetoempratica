@@ -4,6 +4,7 @@ export const HOME_PATH = '/'
 export const ALLY_GUIDE_PATH = '/o-que-e-ser-aliade'
 export const MURAL_PATH = '/mural'
 export const GUIDES_PATH = '/guias'
+export const EMERGENCY_PATH = '/emergencia'
 
 /**
  * Monta o link para uma página do site.

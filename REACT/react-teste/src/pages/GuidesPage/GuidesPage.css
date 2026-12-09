@@ -1,14 +1,235 @@
+html:has(.guides-page) {
+  scroll-snap-type: none;
+}
+
 .guides-page {
-  width: min(760px, 100%);
+  width: 100%;
   margin: 0 auto;
-  padding: 24px 16px 80px;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px) 80px;
   box-sizing: border-box;
+}
+
+.guides-page__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.guides-folder {
+  flex: 1 1 280px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-width: min(100%, 280px);
+  min-height: 200px;
+  margin-top: 16px;
+  padding: 32px 24px 24px;
+  box-sizing: border-box;
+  border: 3px solid #000;
+  border-radius: 12px;
+  background: #ffd60a;
+  color: #1a1420;
+  text-align: left;
+  box-shadow: 6px 6px 0 #000;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.guides-folder::before {
+  position: absolute;
+  top: -16px;
+  left: 16px;
+  width: 88px;
+  height: 16px;
+  border: 3px solid #000;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: #ffd60a;
+  content: '';
+}
+
+.guides-folder:hover {
+  transform: translateY(-2px);
+  box-shadow: 8px 8px 0 #000;
+}
+
+.guides-folder:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.guides-folder__title {
+  font-family: var(--heading);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.guides-folder__action {
+  font-family: var(--body);
+  font-weight: 700;
+}
+
+.guides-pdf-dialog {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  width: min(1100px, calc(100vw - 32px));
+  height: min(90svh, 900px);
+  max-width: none;
+  max-height: calc(100svh - 24px);
+  padding: clamp(12px, 2vw, 24px);
+  box-sizing: border-box;
+  border: 2px solid #000;
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text-h);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+
+.guides-pdf-dialog[open] {
+  display: flex;
+}
+
+.guides-pdf-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.guides-pdf-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.guides-pdf-dialog__title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.guides-pdf-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.guides-pdf-dialog__link,
+.guides-pdf-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 2px solid #000;
+  border-radius: 999px;
+  background: #ffd60a;
+  color: #1a1420;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.guides-pdf-dialog__link:focus-visible,
+.guides-pdf-dialog__close:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.guides-pdf-dialog__viewer {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.guides-pdf-viewer {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #e8e8e8;
+}
+
+.guides-pdf-viewer__pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 16px;
+}
+
+.guides-pdf-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+}
+
+.guides-pdf-page__canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.guides-pdf-page__caption,
+.guides-pdf-viewer__status,
+.guides-pdf-viewer__error {
+  font-family: var(--body);
+}
+
+.guides-pdf-viewer__status,
+.guides-pdf-viewer__error {
+  margin: 0;
+  padding: 12px 16px;
   text-align: center;
 }
 
-.guides-page__message {
-  margin: 0;
-  color: var(--text-h);
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
-  text-wrap: balance;
+.guides-pdf-viewer__error {
+  color: #a00000;
+}
+
+@media (max-width: 600px) {
+  .guides-pdf-dialog {
+    width: calc(100vw - 16px);
+    height: calc(100svh - 16px);
+    max-height: calc(100svh - 16px);
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .guides-pdf-dialog__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .guides-pdf-dialog__actions {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guides-folder {
+    transition: none;
+  }
+
+  .guides-folder:hover {
+    transform: none;
+  }
 }

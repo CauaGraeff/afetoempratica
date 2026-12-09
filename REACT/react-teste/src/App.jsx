@@ -1,12 +1,14 @@
 import SiteHeader from './components/SiteHeader/SiteHeader'
 import LandingPage from './pages/LandingPage'
 import AllyGuidePage from './pages/AllyGuidePage/AllyGuidePage'
+import EmergencyPage from './pages/EmergencyPage/EmergencyPage'
 import GuidesPage from './pages/GuidesPage/GuidesPage'
 import MuralPage from './pages/MuralPage'
 import useHashRoute from './hooks/useHashRoute'
 import { SITE_NAME, navigationItems } from './data/siteContent'
 import {
   ALLY_GUIDE_PATH,
+  EMERGENCY_PATH,
   GUIDES_PATH,
   HOME_PATH,
   MURAL_PATH,
@@ -23,6 +25,9 @@ function renderPage(path) {
   }
   if (path === GUIDES_PATH) {
     return <GuidesPage />
+  }
+  if (path === EMERGENCY_PATH) {
+    return <EmergencyPage />
   }
   return <LandingPage />
 }
