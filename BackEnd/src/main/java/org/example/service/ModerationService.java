@@ -27,7 +27,7 @@ public class ModerationService {
 
                 Valores válidos para severidade: NENHUMA, BAIXA, MEDIA, ALTA.
                 Exemplos de categorias: XINGAMENTO, AMEACA, DISCURSO_DE_ODIO, ASSEDIO, SPAM.
-
+                Exemplos de spam: mensagens repetitivas, links suspeitos, promoções não solicitadas, letras aleatorias sem sentido.
                 <depoimento>
                 %s
                 </depoimento>

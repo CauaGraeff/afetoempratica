@@ -22,7 +22,7 @@ spring:
         api-key: ${GEMINI_API_KEY}
         chat:
           options:
-            model: ${GEMINI_API_MODEL:gemini-3.5-flash-lite}
+            model: ${GEMINI_API_MODEL}
 server:
   port: ${SERVER_PORT:8083}
 

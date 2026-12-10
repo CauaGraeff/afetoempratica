@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "tabela_comentario")
+@Table(name = "comentarios")
 public class TabelaComentario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
