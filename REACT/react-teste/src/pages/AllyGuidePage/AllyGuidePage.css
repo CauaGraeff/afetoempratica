@@ -1,11 +1,53 @@
+html:has(.ally-guide) {
+  scroll-snap-type: none;
+}
+
 .ally-guide {
+  --ally-guide-top-padding: 16px;
+
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 40px;
   width: min(760px, 100%);
   margin: 0 auto;
-  padding: 16px 16px 80px;
+  padding: var(--ally-guide-top-padding) 16px 80px;
   box-sizing: border-box;
+}
+
+.ally-guide__fists {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(360px, calc(50vw - 404px));
+  height: calc(100% - var(--ally-guide-top-padding));
+  pointer-events: none;
+  transition: height 120ms linear;
+}
+
+.ally-guide__fists img {
+  display: block;
+  width: 100%;
+}
+
+.ally-guide__fists-upper {
+  flex: 0 0 auto;
+  height: auto;
+}
+
+.ally-guide__fists-arms {
+  flex: 1 1 auto;
+  min-height: 0;
+  object-fit: fill;
+}
+
+.ally-guide__fists--left {
+  right: calc(100% + 24px);
+}
+
+.ally-guide__fists--right {
+  left: calc(100% + 24px);
 }
 
 .ally-guide__section {
@@ -33,36 +75,10 @@
   margin: 0 0 12px;
 }
 
-.ally-guide__sources {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ally-guide__sources li {
-  display: flex;
-  flex-direction: column;
-}
-
-.ally-guide__source-description {
-  font-family: var(--body);
-}
-
-.ally-guide__source-link {
-  width: fit-content;
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--text);
-  text-underline-offset: 4px;
-}
-
 .ally-guide__back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   align-self: center;
   padding: 10px 24px;
   border: 2px solid transparent;
@@ -74,10 +90,58 @@
   font-weight: 700;
   text-decoration: none;
   box-shadow: var(--button-shadow);
+  transition:
+    transform 0.15s ease,
+    color 0.15s ease;
 }
 
-.ally-guide__back-link:focus-visible,
-.ally-guide__source-link:focus-visible {
+.ally-guide__back-link:hover,
+.ally-guide__back-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: #1f9d55;
+  background: #1f9d55;
+  color: #fff;
+}
+
+.ally-guide__back-icon {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 0;
+  margin-right: 0;
+  opacity: 0;
+  font-size: 1.1em;
+  line-height: 1;
+  transition:
+    max-width 0.15s ease,
+    margin-right 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.ally-guide__back-link:hover .ally-guide__back-icon,
+.ally-guide__back-link:focus-visible .ally-guide__back-icon {
+  max-width: 1.2em;
+  margin-right: 6px;
+  opacity: 1;
+}
+
+.ally-guide__back-link:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+  .ally-guide__fists {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ally-guide__fists {
+    transition: none;
+  }
+
+  .ally-guide__back-link,
+  .ally-guide__back-icon {
+    transition: none;
+  }
 }

@@ -31,7 +31,7 @@ html:has(.guides-page) {
   box-sizing: border-box;
   border: 3px solid #000;
   border-radius: 12px;
-  background: #ffd60a;
+  background: rgb(var(--pride-orange));
   color: #1a1420;
   text-align: left;
   box-shadow: 6px 6px 0 #000;
@@ -50,7 +50,7 @@ html:has(.guides-page) {
   border: 3px solid #000;
   border-bottom: 0;
   border-radius: 10px 10px 0 0;
-  background: #ffd60a;
+  background: rgb(var(--pride-orange));
   content: '';
 }
 
