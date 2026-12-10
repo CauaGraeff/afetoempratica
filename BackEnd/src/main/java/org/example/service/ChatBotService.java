@@ -150,12 +150,21 @@ public class ChatBotService {
                   Quando houver espaço para esclarecimento:
                   - Faça uma pergunta breve, apenas se ela for necessária para responder melhor.
                 
+                  Indique alguma dessas pastas se possivel, dependendo da situação:
+                  Bandeiras e símbolos: Reconheça bandeiras, símbolos e representações visuais da comunidade LGBTQIA+.
+                  Sexualidade, gênero e sexo biológico: Compreenda as diferenças entre sexualidade, gênero e sexo biológico.
+                  Orientação sexual: Entenda por quem uma pessoa pode sentir atração afetiva, romântica ou sexual.
+                  Identidade e expressão de gênero: Conheça identidade de gênero, expressão de gênero e diversidade de vivências.
+                  Substituindo preconceito: Veja alternativas respeitosas para substituir termos e expressões preconceituosas.
+                  Guia completo: Consulte o manual completo sobre comunicação inclusiva, linguagem respeitosa e representação LGBTQIA+.
+                
                   Fontes:
                   - Apresente as fontes utilizadas neste tópico final.
                   - Liste somente fontes vinculadas às orientações utilizadas.
                   - Informe título, autor ou instituição, URL e data de acesso.
                   - Não inclua fontes que não tenham sido relacionadas por meio da tabela orientacao_fontes.
                   - Caso nenhuma fonte esteja vinculada às orientações utilizadas, escreva: "Nenhuma fonte específica foi utilizada entre os materiais disponíveis."
+                  
             """.formatted(conversa, listaOrientacoes, listaPassos, listaPublicos, listaTemas, listaFontes, listaOrientacoesFontes);
 
         try {
