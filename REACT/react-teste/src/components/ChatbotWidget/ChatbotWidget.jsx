@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { sendChatMessage } from '../../services/chatbotService'
+import { readChatHistory, saveChatHistory } from '../../services/chatbotConversationStorage'
 import './ChatbotWidget.css'
 
 function ChatbotWidget() {
+  const [savedHistory] = useState(readChatHistory)
   const [isOpen, setIsOpen] = useState(false)
-  const [messages, setMessages] = useState([])
+  const [messages, setMessages] = useState(savedHistory.messages)
   const [draft, setDraft] = useState('')
   const [isSending, setIsSending] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const [storageWarning, setStorageWarning] = useState(savedHistory.errorMessage)
   const inputRef = useRef(null)
   const messagesEndRef = useRef(null)
 
@@ -36,13 +39,15 @@ function ChatbotWidget() {
 
     try {
       const answer = await sendChatMessage(conversation)
-      setMessages((currentMessages) => [
-        ...currentMessages,
+      const completedConversation = [
+        ...conversation,
         { role: 'assistant', text: answer },
-      ])
+      ]
+      setMessages(completedConversation)
+      setStorageWarning(saveChatHistory(completedConversation))
       setDraft('')
     } catch (error) {
-      setMessages((currentMessages) => currentMessages.slice(0, -1))
+      setMessages(messages)
       setErrorMessage(error.message)
     } finally {
       setIsSending(false)
@@ -115,6 +120,11 @@ function ChatbotWidget() {
           {errorMessage && (
             <p className="chatbot-widget__error" role="alert">
               {errorMessage}
+            </p>
+          )}
+          {storageWarning && (
+            <p className="chatbot-widget__error" role="status">
+              {storageWarning}
             </p>
           )}
 
