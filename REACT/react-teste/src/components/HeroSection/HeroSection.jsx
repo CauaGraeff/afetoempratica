@@ -13,6 +13,7 @@ function HeroSection({
   actionHref,
   actionIcon,
   onActionClick,
+  showScrollIndicator = false,
 }) {
   const backgroundRef = useParallaxScroll()
 
@@ -40,6 +41,13 @@ function HeroSection({
           )}
           {actionLabel}
         </a>
+      )}
+      {showScrollIndicator && (
+        <span className="hero-section__scroll-indicator" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 4v16m0 0 7-7m-7 7-7-7" />
+          </svg>
+        </span>
       )}
     </section>
   )

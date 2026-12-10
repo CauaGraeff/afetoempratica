@@ -87,6 +87,7 @@ function LandingPage() {
           actionLabel="Saiba mais sobre o projeto"
           actionHref={buildPageHref(ABOUT_PROJECT_PATH)}
           actionIcon={fullstackResidencyLogo}
+          showScrollIndicator
         />
         <section
           id="landing-content"

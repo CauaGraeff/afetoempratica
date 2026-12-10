@@ -5,6 +5,7 @@ import AboutProjectPage from './pages/AboutProjectPage/AboutProjectPage'
 import EmergencyPage from './pages/EmergencyPage/EmergencyPage'
 import GuidesPage from './pages/GuidesPage/GuidesPage'
 import MuralPage from './pages/MuralPage'
+import ChatbotWidget from './components/ChatbotWidget/ChatbotWidget'
 import useHashRoute from './hooks/useHashRoute'
 import { SITE_NAME, navigationItems } from './data/siteContent'
 import {
@@ -48,6 +49,7 @@ function App() {
         navigationItems={navigationItems}
       />
       {renderPage(currentPath)}
+      <ChatbotWidget />
     </>
   )
 }
