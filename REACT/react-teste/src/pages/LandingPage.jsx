@@ -1,4 +1,3 @@
-import { useRef } from 'react'
 import HeroSection from '../components/HeroSection/HeroSection'
 import AllyPromptDialog from '../components/AllyPromptDialog/AllyPromptDialog'
 import Aurora from '../components/Aurora/Aurora'
@@ -10,9 +9,9 @@ import {
 } from '../data/allyPromptContent'
 import { relationshipLevels } from '../data/relationshipScenarios'
 import {
+  ABOUT_PROJECT_PATH,
   ALLY_GUIDE_PATH,
   GUIDES_PATH,
-  HOME_PATH,
   buildPageHref,
 } from '../data/routes'
 import fullstackResidencyLogo from '../assets/fullstack-residency-logo.svg'
@@ -80,28 +79,16 @@ function handleAllyAnswer(option) {
 }
 
 function LandingPage() {
-  const landingContentRef = useRef(null)
-
-  function handleHeroAction(event) {
-    const landingContent = landingContentRef.current
-    if (!landingContent) return
-
-    event.preventDefault()
-    landingContent.scrollIntoView({ behavior: 'auto', block: 'start' })
-  }
-
   return (
     <>
       <main>
         <HeroSection
           title={SITE_NAME}
           actionLabel="Saiba mais sobre o projeto"
-          actionHref={buildPageHref(HOME_PATH)}
+          actionHref={buildPageHref(ABOUT_PROJECT_PATH)}
           actionIcon={fullstackResidencyLogo}
-          onActionClick={handleHeroAction}
         />
         <section
-          ref={landingContentRef}
           id="landing-content"
           className="landing-page__reserved"
         >
