@@ -65,9 +65,6 @@ function EmergencyPage() {
                 <h3 className="emergency-contact__title">{contact.name}</h3>
                 <p>{contact.description}</p>
                 <p>{contact.guidance}</p>
-                <span className="emergency-contact__number-badge">
-                  {contact.phone}
-                </span>
                 {contact.source && (
                   <a
                     className="emergency-contact__source"
@@ -78,6 +75,9 @@ function EmergencyPage() {
                     {contact.source.label}
                   </a>
                 )}
+                <span className="emergency-contact__number-badge">
+                  {contact.phone}
+                </span>
               </article>
             ))}
           </div>
@@ -104,9 +104,6 @@ function EmergencyPage() {
             situação ainda está ocorrendo e compartilhe apenas detalhes que
             souber, sem se colocar em risco para obter provas.
           </p>
-          <span className="emergency-contact__number-badge">
-            100
-          </span>
           <a
             className="emergency-contact__source"
             href="https://www.gov.br/pt-br/servicos/denunciar-violacao-de-direitos-humanos"
@@ -119,6 +116,9 @@ function EmergencyPage() {
             Se a violência estiver acontecendo agora e houver risco imediato,
             priorize sua segurança e ligue para o 190.
           </p>
+          <span className="emergency-contact__number-badge">
+            100
+          </span>
         </section>
       </div>
     </main>
