@@ -4,7 +4,7 @@ import {
   validateTestimonial,
 } from '../utils/testimonialValidation'
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8081/api').replace(/\/$/, '')
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8083/api').replace(/\/$/, '')
 
 async function readResponse(response) {
   try {
