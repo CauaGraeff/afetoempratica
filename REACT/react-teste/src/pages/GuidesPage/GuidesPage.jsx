@@ -6,6 +6,8 @@ import './GuidesPage.css'
 const PdfPageViewer = lazy(() => import('./PdfPageViewer'))
 
 const PDF_URL = '/guias/manual-comunicacao-LGBTI-completo.pdf'
+const GUIDES_DESCRIPTION =
+  'O manual de comunicação LGBT é um guia gratuito voltado para jornalistas, comunicadores, estudantes e o público em geral com o objetivo de promover uma cobertura mais inclusiva, precisa e livre de preconceitos.'
 
 const GUIDE_FOLDERS = [
   {
@@ -51,7 +53,7 @@ function GuidesPage() {
   return (
     <>
       <main>
-        <HeroSection title={GUIDES_TITLE} />
+        <HeroSection title={GUIDES_TITLE} description={GUIDES_DESCRIPTION} />
         <section className="guides-page" aria-label="Pastas do guia">
           <div className="guides-page__grid">
             {GUIDE_FOLDERS.map((guide) => (

@@ -8,6 +8,7 @@ import './HeroSection.css'
  */
 function HeroSection({
   title,
+  description,
   actionLabel,
   actionHref,
   actionIcon,
@@ -24,6 +25,9 @@ function HeroSection({
         alt=""
       />
       <h1 className="hero-section__title">{title}</h1>
+      {description && (
+        <p className="hero-section__description">{description}</p>
+      )}
       {actionLabel && (
         <a className="hero-section__action" href={actionHref} onClick={onActionClick}>
           {actionIcon && (
