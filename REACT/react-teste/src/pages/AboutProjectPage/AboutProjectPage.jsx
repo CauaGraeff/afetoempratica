@@ -1,54 +1,92 @@
+import participantsPhoto from '../../assets/participantes.jpeg'
 import residencyLogo from '../../assets/fullstack-residency-5-logo.png'
 import './AboutProjectPage.css'
 
-const leftPhotos = ['Foto 01', 'Foto 02']
-const rightPhotos = ['Foto 03', 'Foto 04']
-
-function PhotoGroup({ photos, side }) {
-  return (
-    <div
-      className={`about-project__gallery about-project__gallery--${side}`}
-      aria-label={`Espaços reservados para fotos, lado ${side === 'left' ? 'esquerdo' : 'direito'}`}
-    >
-      {photos.map((photo) => (
-        <div className="about-project__photo-placeholder" key={photo}>
-          <span>{photo}</span>
-        </div>
-      ))}
-    </div>
-  )
-}
+const participants = [
+  { name: 'Cauã Graeff', role: 'back-end' },
+  { name: 'Gabriel Dahlem', role: 'front-end' },
+  { name: 'Luiza', role: 'back-end' },
+  { name: 'Alexandre Eduardo Oliveira', role: 'banco de dados' },
+]
 
 function AboutProjectPage() {
   return (
     <main className="about-project-page">
       <section className="about-project__intro" aria-labelledby="about-project-title">
         <p className="about-project__eyebrow">// sobre o projeto</p>
-        <div className="about-project__story">
-          <PhotoGroup photos={leftPhotos} side="left" />
-          <div className="about-project__copy">
-            <h1 className="about-project__title" id="about-project-title">
-              Afeto em <span>prática</span>
-            </h1>
-            <p>
-              O Afeto em Prática é um site criado para guiar e apoiar pessoas
-              em situações relacionadas à comunidade LGBTQIA+.
-            </p>
-            <p>
-              Este site foi desenvolvido como projeto integrador final da
-              Residência Full Stack 5.0.
-            </p>
-            <a
-              className="about-project__residency-link"
-              href="https://residenciafullstack.com.br"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src={residencyLogo} alt="Residência Full Stack 5.0" />
-            </a>
-          </div>
-          <PhotoGroup photos={rightPhotos} side="right" />
+        <div className="about-project__copy">
+          <h1 className="about-project__title" id="about-project-title">
+            Afeto em <span>prática</span>
+          </h1>
+          <p>
+            O Afeto em Prática é um site criado para guiar e apoiar pessoas
+            em como lidar ou entender situações relacionadas à comunidade LGBTQIA+.
+          </p>
+          <p>
+            Este site foi desenvolvido como projeto integrador final da
+            Residência Full Stack 5.0.
+          </p>
+          <a
+            className="about-project__residency-link"
+            href="https://residenciafullstack.com.br"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src={residencyLogo} alt="Residência Full Stack 5.0" />
+          </a>
         </div>
+
+        <section className="about-project__team" aria-labelledby="about-project-team">
+          <h2 className="about-project__team-title" id="about-project-team">
+            Quem faz o Afeto em Prática
+          </h2>
+          <figure className="about-project__team-figure">
+            <div className="about-project__team-visual">
+              <img
+                className="about-project__team-photo"
+                src={participantsPhoto}
+                alt="A equipe reunida: Cauã Graeff e Gabriel Dahlem à esquerda, Luiza ao centro e Alexandre Eduardo Oliveira à direita."
+              />
+              <svg
+                className="about-project__connectors"
+                viewBox="0 0 1000 677"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <marker
+                    id="about-project-arrow"
+                    markerWidth="8"
+                    markerHeight="8"
+                    refX="6"
+                    refY="4"
+                    orient="auto"
+                    markerUnits="strokeWidth"
+                  >
+                    <path d="M0,0 L8,4 L0,8 Z" />
+                  </marker>
+                </defs>
+                <path d="M300 130 C245 175 170 280 125 665" />
+                <path d="M371 380 C343 425 330 560 375 665" />
+                <path d="M573 267 C610 340 635 520 625 665" />
+                <path d="M839 210 C875 260 930 430 875 665" />
+              </svg>
+            </div>
+            <ol className="about-project__participants">
+              {participants.map(({ name, role }) => (
+                <li className="about-project__participant" key={name}>
+                  {name}
+                  <small className="about-project__participant-role">
+                    ({role})
+                  </small>
+                </li>
+              ))}
+            </ol>
+            <figcaption className="about-project__team-caption">
+              Nossa equipe reunida na Residência Full Stack 5.0.
+            </figcaption>
+          </figure>
+        </section>
       </section>
 
       <footer className="about-project__footer" aria-labelledby="about-project-partners">

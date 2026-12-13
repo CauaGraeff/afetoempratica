@@ -28,35 +28,98 @@ html:has(.about-project-page) {
   letter-spacing: 0.08em;
 }
 
-.about-project__story {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(320px, 1.4fr) minmax(0, 0.8fr);
-  align-items: center;
-  gap: clamp(20px, 3vw, 48px);
-}
-
-.about-project__gallery {
-  display: grid;
-  grid-template-rows: repeat(2, minmax(170px, 1fr));
-  gap: 18px;
-}
-
-.about-project__photo-placeholder {
-  display: grid;
-  min-height: 170px;
-  aspect-ratio: 4 / 5;
-  place-items: center;
-  border: 1px dashed rgba(0, 148, 214, 0.65);
-  border-radius: 8px;
-  background: linear-gradient(145deg, #dce8ee, #eef4f7);
-  color: #35556a;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
 .about-project__copy {
-  max-width: 600px;
+  max-width: 760px;
   margin: 0 auto;
+}
+
+.about-project__team {
+  margin-top: clamp(56px, 8vw, 96px);
+}
+
+.about-project__team-title {
+  margin: 0 0 28px;
+  color: var(--about-project-navy);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.about-project__team-figure {
+  width: min(100%, 1000px);
+  margin: 0 auto;
+}
+
+.about-project__team-visual {
+  position: relative;
+}
+
+.about-project__team-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(20, 45, 64, 0.16);
+}
+
+.about-project__connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--about-project-cyan);
+  pointer-events: none;
+}
+
+.about-project__connectors path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 3;
+  marker-end: url(#about-project-arrow);
+}
+
+.about-project__connectors marker path {
+  fill: currentColor;
+  stroke: none;
+}
+
+.about-project__participants {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.5vw, 16px);
+  margin: 0;
+  padding: 14px 0 0;
+  list-style: none;
+}
+
+.about-project__participant {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(20, 45, 64, 0.2);
+  color: var(--about-project-navy);
+  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.about-project__participant-role {
+  display: block;
+  margin-top: 3px;
+  color: #61717c;
+  font-size: 0.82em;
+  font-weight: 400;
+}
+
+.about-project__team-caption {
+  margin-top: 16px;
+  color: #61717c;
+  font-size: 0.9rem;
+  text-align: center;
 }
 
 .about-project__title {
@@ -80,12 +143,12 @@ html:has(.about-project-page) {
 }
 
 .about-project__residency-link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   width: min(320px, 100%);
   min-height: 72px;
-  margin-top: 4px;
+  margin: 4px auto 0;
   padding: 14px 20px;
   box-sizing: border-box;
   border-radius: 8px;
@@ -161,37 +224,12 @@ html:has(.about-project-page) {
   line-height: 1.65;
 }
 
-@media (max-width: 900px) {
-  .about-project__story {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .about-project__copy {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .about-project__gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto;
-  }
-
-  .about-project__gallery--left {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .about-project__gallery--right {
-    grid-column: 1;
-    grid-row: 3;
-  }
-
-  .about-project__photo-placeholder {
-    min-height: 0;
-  }
-}
-
 @media (max-width: 640px) {
+  .about-project__participant {
+    padding: 8px 4px;
+    font-size: 0.68rem;
+  }
+
   .about-project__institutions {
     grid-template-columns: 1fr;
   }
