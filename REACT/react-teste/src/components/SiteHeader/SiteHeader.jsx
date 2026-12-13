@@ -10,7 +10,14 @@ function SiteHeader({ siteName, homeHref, navigationItems }) {
         <ul className="site-header__menu">
           {navigationItems.map((item) => (
             <li key={item.id}>
-              <a className="site-header__link" href={item.href}>
+              <a
+                className={`site-header__link ${
+                  item.id === 'nav-item-about-project'
+                    ? 'site-header__link--about'
+                    : ''
+                }`}
+                href={item.href}
+              >
                 {item.label}
               </a>
             </li>

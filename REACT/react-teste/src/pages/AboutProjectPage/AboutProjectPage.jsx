@@ -5,7 +5,7 @@ import './AboutProjectPage.css'
 const participants = [
   { name: 'Cauã Graeff', role: 'back-end' },
   { name: 'Gabriel Dahlem', role: 'front-end' },
-  { name: 'Luiza', role: 'back-end' },
+  { name: 'Luiza Scotti Kramer', role: 'back-end' },
   { name: 'Alexandre Eduardo Oliveira', role: 'banco de dados' },
 ]
 

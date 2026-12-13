@@ -57,6 +57,10 @@
   transition: filter 0.15s ease;
 }
 
+.site-header__link--about {
+  background: var(--project-blue);
+}
+
 .site-header__link:hover,
 .site-header__link:focus-visible {
   filter: brightness(0.88);
