@@ -12,6 +12,7 @@ import {
   ABOUT_PROJECT_PATH,
   ALLY_GUIDE_PATH,
   GUIDES_PATH,
+  MURAL_PATH,
   buildPageHref,
 } from '../data/routes'
 import fullstackResidencyLogo from '../assets/fullstack-residency-logo.svg'
@@ -154,16 +155,32 @@ function LandingPage() {
               ))}
             </div>
           </section>
-          <section className="landing-page__guides-cta" aria-label="Guia">
-            <p className="landing-page__guides-text">
-              Caso ainda tenha alguma dúvida ou deseje aprender mais, confira o guia completo.
-            </p>
-            <a
-              className="landing-page__guides-link"
-              href={buildPageHref(GUIDES_PATH)}
-            >
-              Guia
-            </a>
+          <section className="landing-page__closing-ctas" aria-label="Mais recursos">
+            <div className="landing-page__cta">
+              <p className="landing-page__cta-text">
+                Caso ainda tenha alguma dúvida ou deseje aprender mais, confira
+                o guia completo.
+              </p>
+              <a
+                className="landing-page__cta-link landing-page__cta-link--guide"
+                href={buildPageHref(GUIDES_PATH)}
+              >
+                Guia
+              </a>
+            </div>
+            <div className="landing-page__cta">
+              <p className="landing-page__cta-text">
+                Caso deseje compartilhar um pouco da sua experiência ou contar
+                como o site te ajudou a entender alguém, não se esqueça de
+                publicar um depoimento no mural.
+              </p>
+              <a
+                className="landing-page__cta-link landing-page__cta-link--mural"
+                href={buildPageHref(MURAL_PATH)}
+              >
+                Mural
+              </a>
+            </div>
           </section>
         </section>
       </main>
